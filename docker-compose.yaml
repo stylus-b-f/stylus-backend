@@ -1,0 +1,21 @@
+version: "3.7"
+
+services:
+  app:
+    build:
+      context: .
+    container_name: stylus-app
+    ports:
+      - "6666:6666"
+    command: ["java", "-jar", "app.jar"]
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+    networks:
+      - app_net
+    volumes:
+      - ./uploads:/app/uploads
+
+networks:
+  app_net:
+    driver: bridge

@@ -1,0 +1,5 @@
+paddleocr==2.7.0.2
+paddlepaddle==2.6.1
+opencv-python
+pillow
+numpy<2.0
