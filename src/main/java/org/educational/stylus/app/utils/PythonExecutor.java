@@ -7,13 +7,17 @@ import org.springframework.stereotype.Component;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Paths;
 import java.util.*;
 
 @Component
 public class PythonExecutor {
 
     private static final String OCR_SCRIPT_PATH =
-            "C:\\Users\\user\\Desktop\\Pero\\PeroBackend\\src\\main\\java\\org\\educational\\stylus\\app\\scripts\\ocr_parser_combined.py";
+            System.getenv("OCR_SCRIPT_PATH") != null
+                    ? System.getenv("OCR_SCRIPT_PATH")
+                    : "src/main/java/org/educational/stylus/app/scripts/ocr_parser_combined.py";
+
 
     public Map<String, Object> runOcrScript(List<String> filePaths) throws Exception {
         List<String> command = new ArrayList<>();

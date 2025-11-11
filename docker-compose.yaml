@@ -6,7 +6,7 @@ services:
       context: .
     container_name: stylus-app
     ports:
-      - "6666:6666"
+      - "7777:7777"
     command: ["java", "-jar", "app.jar"]
     environment:
       SPRING_PROFILES_ACTIVE: local
