@@ -1,15 +1,17 @@
 package org.educational.stylus.app.api.document.schemas;
 
-import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
+import org.springframework.web.multipart.MultipartFile;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class UploadDocumentRequest {
 
-    @NotNull(message = "Поле filename не может быть пустым")
+    @NotNull(message = "file не может быть null")
+    private MultipartFile file;
+
+    @NotBlank(message = "filename не может быть пустым")
     private String filename;
 }

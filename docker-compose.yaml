@@ -1,20 +1,65 @@
-version: "3.7"
+version: "3.9"
 
 services:
+
+  postgres:
+    image: postgres:15
+    container_name: stylus-postgres
+    environment:
+      POSTGRES_DB: stylus
+      POSTGRES_USER: stylus
+      POSTGRES_PASSWORD: stylus
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app_net
+
+  liquibase:
+    image: liquibase/liquibase:latest
+    container_name: stylus-liquibase
+    depends_on:
+      - postgres
+    working_dir: /liquibase/changelog
+    volumes:
+      - ./migrations:/liquibase/changelog
+    command: >
+      liquibase
+      --url=jdbc:postgresql://postgres:5432/stylus
+      --changeLogFile=changelog.xml
+      --username=stylus
+      --password=stylus
+      update
+    networks:
+      - app_net
+
   app:
     build:
       context: .
     container_name: stylus-app
+    depends_on:
+      - postgres
+      - liquibase
     ports:
       - "7777:7777"
     command: ["java", "-jar", "app.jar"]
     environment:
       SPRING_PROFILES_ACTIVE: local
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/stylus
+      SPRING_DATASOURCE_USERNAME: stylus
+      SPRING_DATASOURCE_PASSWORD: stylus
       SPRING_JPA_HIBERNATE_DDL_AUTO: none
+      OCR_SCRIPT_PATH: /app/scripts/ocr_parser_combined.py
     networks:
       - app_net
     volumes:
       - ./uploads:/app/uploads
+      - ./storage:/app/storage
+      - ./src/main/java/org/educational/stylus/app/scripts:/app/scripts
+
+volumes:
+  postgres_data:
 
 networks:
   app_net:

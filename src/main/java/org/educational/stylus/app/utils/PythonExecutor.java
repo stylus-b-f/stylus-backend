@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Paths;
 import java.util.*;
 
 @Component
@@ -87,9 +86,7 @@ public class PythonExecutor {
 
     public String runFullOcrProcess(List<String> filePaths) throws Exception {
         Map<String, Object> result = runOcrScript(filePaths);
-        if (result.containsKey("formatted_text")) {
-            return result.get("formatted_text").toString();
-        }
-        return "";
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.writeValueAsString(result);
     }
 }

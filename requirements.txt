@@ -3,3 +3,4 @@ paddlepaddle==3.2.1
 opencv-python
 pillow
 numpy<2.0
+pdf2image

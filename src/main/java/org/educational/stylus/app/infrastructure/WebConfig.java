@@ -9,10 +9,11 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOriginPatterns("*")
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedOrigins("http://localhost:5173")
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
-                .allowCredentials(true); // если ты используешь авторизацию через cookies или session
+                .allowCredentials(true)
+                .maxAge(3600);
     }
 
     @Override
@@ -22,6 +23,4 @@ public class WebConfig implements WebMvcConfigurer {
 
         WebMvcConfigurer.super.addResourceHandlers(registry);
     }
-
-
 }

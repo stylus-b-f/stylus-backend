@@ -18,13 +18,14 @@ RUN mvn clean package -DskipTests
 # ===========================
 FROM eclipse-temurin:21-jdk
 
-# --- Установка системных зависимостей для PaddleOCR ---
+# --- Установка системных зависимостей для PaddleOCR и PDF ---
 RUN apt-get update && apt-get install -y \
     python3 python3-pip \
     libglib2.0-0 libsm6 libxrender1 libxext6 libgl1 \
-    swig build-essential wget git && \
-    ln -sf /usr/bin/python3 /usr/bin/python && \
-    rm -rf /var/lib/apt/lists/*
+    swig build-essential wget git \
+    poppler-utils \
+ && ln -sf /usr/bin/python3 /usr/bin/python \
+ && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 

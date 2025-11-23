@@ -3,5 +3,6 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
-    <include file="sql/20250624_0001_init_33SXrB.sql" relativeToChangelogFile="true" />
+                           <include file="sql/20251123_0002_create_document_table_pxqVsA.sql" relativeToChangelogFile="true" />
+                           <include file="sql/20251123_0003_create_pages_table_LJflXr.sql" relativeToChangelogFile="true" />
 </databaseChangeLog>
